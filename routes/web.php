@@ -23,6 +23,10 @@ Route::post('chats', [ChatController::class, 'store'])
     ->middleware(['auth'])
     ->name('chats.store');
 
+Route::patch('chats/{chat}', [ChatController::class, 'update'])
+    ->middleware(['auth'])
+    ->name('chats.update');
+
 Route::get('chats/{chat}/participants', [ChatParticipantController::class, 'index'])
     ->middleware(['auth'])
     ->name('chats.participants.index');

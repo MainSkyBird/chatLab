@@ -7,6 +7,7 @@ use App\Models\Chat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 
 class ChatController extends Controller
 {
@@ -49,5 +50,26 @@ class ChatController extends Controller
             ],
         ])
             ->setStatusCode(201);
+    }
+
+    public function update(Request $request, Chat $chat)
+    {
+        Gate::authorize('update', $chat);
+
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
+        $chat->update([
+            'name' => $validatedData['name'],
+        ]);
+
+        return response()->json([
+            'data' => [
+                'id' => $chat->id,
+                'name' => $chat->name,
+                'type' => $chat->type,
+            ],
+        ])->setStatusCode(200);
     }
 }
