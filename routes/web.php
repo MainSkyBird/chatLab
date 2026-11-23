@@ -30,3 +30,7 @@ Route::get('chats/{chat}/participants', [ChatParticipantController::class, 'inde
 Route::post('chats/{chat}/participants', [ChatParticipantController::class, 'store'])
     ->middleware(['auth'])
     ->name('chats.participants.store');
+
+Route::delete('chats/{chat}/participants/me', [ChatParticipantController::class, 'leave'])
+    ->middleware(['auth'])
+    ->name('chats.participants.leave');

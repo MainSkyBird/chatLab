@@ -49,4 +49,15 @@ class ChatParticipantController extends Controller
             ],
         ])->setStatusCode(201);
     }
+
+    public function leave(Chat $chat)
+    {
+        Gate::authorize('leave', $chat);
+
+        $user = auth()->user();
+
+        $chat->users()->detach($user->id);
+
+        return response()->noContent();
+    }
 }

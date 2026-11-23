@@ -22,4 +22,14 @@ class ChatPolicy
     {
         return $chat->type === ChatType::Group && $chat->users()->wherePivot('user_id', $user->id)->exists();
     }
+
+    public function leave(User $user, Chat $chat): bool
+    {
+        return $chat->type === ChatType::Group && $chat->users()->wherePivot('user_id', $user->id)->exists();
+    }
+
+    public function update(User $user, Chat $chat): bool
+    {
+        return $chat->type === ChatType::Group && $chat->users()->wherePivot('user_id', $user->id)->exists();
+    }
 }
