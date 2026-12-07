@@ -24,7 +24,7 @@ class ChatMessageController extends Controller
             'pagination' => [
                 'current_page' => $messages->currentPage(),
                 'has_more' => $messages->hasMorePages(),
-            ]
+            ],
         ];
 
         return response()->json($data);
@@ -52,7 +52,18 @@ class ChatMessageController extends Controller
                 'user_id' => $userId,
                 'body' => $message->body,
                 'created_at' => $message->created_at,
-            ]
+            ],
         ])->setStatusCode(201);
+    }
+
+    public function destroy(Chat $chat, Message $message)
+    {
+        $chat->messages()->findOrFail($message->id);
+
+        Gate::authorize('delete', $message);
+
+        $message->delete();
+
+        return response()->noContent();
     }
 }

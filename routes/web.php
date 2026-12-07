@@ -15,6 +15,10 @@ Route::post('chats/{chat}/messages', [ChatMessageController::class, 'store'])
     ->middleware(['auth'])
     ->name('chats.messages.store');
 
+Route::delete('chats/{chat}/messages/{message}', [ChatMessageController::class, 'destroy'])
+    ->middleware(['auth'])
+    ->name('chats.messages.destroy');
+
 Route::get('chats', [ChatController::class, 'index'])
     ->middleware(['auth'])
     ->name('chats.index');
