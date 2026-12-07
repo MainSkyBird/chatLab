@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 
 class ChatController extends Controller
 {
@@ -50,6 +51,35 @@ class ChatController extends Controller
             ],
         ])
             ->setStatusCode(201);
+    }
+
+    public function storePrivate(Request $request)
+    {
+        $validatedData = $request->validate([
+            'user_id' => ['required', 'integer', 'exists:users,id', Rule::notIn([Auth::id()])],
+        ]);
+
+        $userId = Auth::user()->id;
+        $recipientId = $validatedData['user_id'];
+
+        $chat = DB::transaction(function () use ($userId, $recipientId) {
+            $chat = Chat::create([
+                'name' => null,
+                'type' => ChatType::Private,
+            ]);
+
+            $chat->users()->attach([$userId, $recipientId]);
+
+            return $chat;
+        });
+
+        return response()->json([
+            'data' => [
+                'id' => $chat->id,
+                'name' => $chat->name,
+                'type' => $chat->type,
+            ],
+        ])->setStatusCode(201);
     }
 
     public function update(Request $request, Chat $chat)

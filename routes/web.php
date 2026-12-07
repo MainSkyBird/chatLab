@@ -27,6 +27,10 @@ Route::patch('chats/{chat}', [ChatController::class, 'update'])
     ->middleware(['auth'])
     ->name('chats.update');
 
+Route::post('chats/private', [ChatController::class, 'storePrivate'])
+    ->middleware(['auth'])
+    ->name('chats.storePrivate');
+
 Route::get('chats/{chat}/participants', [ChatParticipantController::class, 'index'])
     ->middleware(['auth'])
     ->name('chats.participants.index');
