@@ -209,3 +209,25 @@ test('create several group chats and check private fields', function () {
         'type' => ChatType::Group->value,
     ]);
 });
+
+test('reuses existing private chats', function () {
+    $user1 = User::factory()->create(['id' => 15]);
+    $recipient = User::factory()->create(['id' => 42]);
+
+    $firstResponse = $this->actingAs($user1)->postJson('/chats/private', ['user_id' => $recipient->id])->assertStatus(201);
+    $secondResponse = $this->actingAs($recipient)->postJson('/chats/private', ['user_id' => $user1->id])->assertStatus(200);
+    $thirdResponse = $this->actingAs($user1)->postJson('/chats/private', ['user_id' => $recipient->id])->assertStatus(200);
+
+    expect($firstResponse->json('data.id'))->toBe($secondResponse->json('data.id'))
+        ->and($thirdResponse->json('data.id'))->toBe($firstResponse->json('data.id'));
+
+    $this->assertDatabaseHas('chats', [
+        'id' => $firstResponse->json('data.id'),
+        'private_user_low_id' => $user1->id,
+        'private_user_high_id' => $recipient->id,
+    ]);
+
+    $this->assertDatabaseCount('chat_user', 2);
+
+    $this->assertDatabaseCount('chats', 1);
+});

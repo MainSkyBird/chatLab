@@ -18,22 +18,21 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'type'])]
+#[Fillable(['name', 'type', 'private_user_low_id', 'private_user_high_id'])]
 class Chat extends Model
 {
     /** @use HasFactory<ChatFactory> */
     use HasFactory;
+
     protected function casts(): array
     {
         return [
-            'type' => ChatType::class
+            'type' => ChatType::class,
         ];
     }
 
     /**
      * The users that belong to the chat.
-     *
-     * @return BelongsToMany
      */
     public function users(): BelongsToMany
     {
@@ -42,8 +41,6 @@ class Chat extends Model
 
     /**
      * The messages that belong to the chat.
-     *
-     * @return HasMany
      */
     public function messages(): HasMany
     {
