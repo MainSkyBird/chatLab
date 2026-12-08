@@ -5,12 +5,13 @@ use App\Models\Chat;
 use App\Models\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\assertDatabaseMissing;
 
 pest()->use(RefreshDatabase::class);
 
-test("add user to the chat", function () {
+test('add user to the chat', function () {
     $chat = Chat::create(
         [
             'name' => 'test',
@@ -27,7 +28,7 @@ test("add user to the chat", function () {
     expect($chat->users->first()->id)->toBe($user->id);
 });
 
-test("get users of the chat", function () {
+test('get users of the chat', function () {
     $chat = Chat::create([
         'name' => 'test',
         'type' => ChatType::Private,
@@ -46,7 +47,7 @@ test("get users of the chat", function () {
         ->and($users->pluck('id'))->toContain($secondUser->id);
 });
 
-test("get chats of the user", function () {
+test('get chats of the user', function () {
     $chat1 = Chat::create([
         'name' => 'test',
         'type' => ChatType::Private,
@@ -67,7 +68,7 @@ test("get chats of the user", function () {
         ->and($chats->pluck('id'))->toContain($chat2->id);
 });
 
-test("cant add user to chat twice", function () {
+test('cant add user to chat twice', function () {
     $chat = Chat::create(
         [
             'name' => 'test',
@@ -85,7 +86,7 @@ test("cant add user to chat twice", function () {
 
 });
 
-test("relations user - chat automatically removes when delete user", function () {
+test('relations user - chat automatically removes when delete user', function () {
     $chat = Chat::create([
         'name' => 'test',
         'type' => ChatType::Private,
@@ -108,7 +109,7 @@ test("relations user - chat automatically removes when delete user", function ()
     ]);
 });
 
-test("relations user - chat automatically removes when delete chat", function () {
+test('relations user - chat automatically removes when delete chat', function () {
     $chat = Chat::create([
         'name' => 'test',
         'type' => ChatType::Private,

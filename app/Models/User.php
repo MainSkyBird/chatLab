@@ -45,20 +45,16 @@ class User extends Authenticatable
 
     /**
      * The chats that belong to the user.
-     *
-     * @return BelongsToMany
      */
-    public function chats() : BelongsToMany
+    public function chats(): BelongsToMany
     {
         return $this->belongsToMany(Chat::class, 'chat_user', 'user_id', 'chat_id');
     }
 
     /**
      * The messages that belong to the user.
-     *
-     * @return HasMany
      */
-    public function messages() : HasMany
+    public function messages(): HasMany
     {
         return $this->hasMany(Message::class, 'user_id');
     }

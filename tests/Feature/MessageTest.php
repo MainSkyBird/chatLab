@@ -1,10 +1,10 @@
 <?php
 
-use App\Enums\ChatType;
 use App\Models\Chat;
 use App\Models\Message;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\assertDatabaseMissing;
 

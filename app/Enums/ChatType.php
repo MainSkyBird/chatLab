@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum ChatType : string
+enum ChatType: string
 {
     case Private = 'private';
     case Group = 'group';

@@ -5,7 +5,6 @@ use App\Models\Message;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\Fluent\AssertableJson;
-use function Pest\Laravel\assertDatabaseCount;
 
 pest()->use(RefreshDatabase::class);
 
@@ -33,28 +32,24 @@ test('participant can watch messages', function () {
             'data' => [
                 '*' => ['id', 'user_id', 'body', 'created_at'],
             ],
-            'pagination' => ['current_page', 'has_more']
+            'pagination' => ['current_page', 'has_more'],
         ])
-    ->assertJson(fn (AssertableJson $json) =>
-        $json->has('data', 2)
-            ->has('data.0', fn (AssertableJson $json) =>
-                $json->where('id', $message1->id)
-                    ->where('user_id', $message1->user_id)
+        ->assertJson(fn (AssertableJson $json) => $json->has('data', 2)
+            ->has('data.0', fn (AssertableJson $json) => $json->where('id', $message1->id)
+                ->where('user_id', $message1->user_id)
                 ->where('body', $message1->body)
                 ->etc()
             )
-            ->has('data.1', fn (AssertableJson $json) =>
-                $json->where('id', $message2->id)
+            ->has('data.1', fn (AssertableJson $json) => $json->where('id', $message2->id)
                 ->where('user_id', $message2->user_id)
                 ->where('body', $message2->body)
                 ->etc()
             )
-            ->has('pagination', fn (AssertableJson $json) =>
-                $json->where('current_page', 1)
-                    ->where('has_more', false)
+            ->has('pagination', fn (AssertableJson $json) => $json->where('current_page', 1)
+                ->where('has_more', false)
                 ->etc()
             )
-    );
+        );
 });
 
 test('not participant can not watch messages', function () {
@@ -75,11 +70,11 @@ test('unauthenticated user can not watch messages', function () {
 test('chat doesn\'t exist', function () {
     $user = User::factory()->create();
 
-    $this->actingAs($user)->getJson("chats/999/messages")
+    $this->actingAs($user)->getJson('chats/999/messages')
         ->assertNotFound();
 });
 
-test("chat is empty", function () {
+test('chat is empty', function () {
     $chat = Chat::factory()->create();
     $user = User::factory()->create();
 
@@ -87,8 +82,7 @@ test("chat is empty", function () {
 
     $this->actingAs($user)->getJson("chats/{$chat->id}/messages")
         ->assertStatus(200)
-        ->assertJson(fn (AssertableJson $json) =>
-        $json->has('data', 0)
+        ->assertJson(fn (AssertableJson $json) => $json->has('data', 0)
             ->has('pagination', null)
         );
 });
@@ -105,12 +99,10 @@ test('query parameter page is working', function () {
 
     $this->actingAs($user)->getJson("chats/{$chat->id}/messages?page=2")
         ->assertStatus(200)
-    ->assertJson(fn (AssertableJson $json) =>
-        $json->has('data', 20)
-        ->has('pagination', fn (AssertableJson $json) =>
-        $json->where('current_page', 2)
-        ->where('has_more', true))
-    );
+        ->assertJson(fn (AssertableJson $json) => $json->has('data', 20)
+            ->has('pagination', fn (AssertableJson $json) => $json->where('current_page', 2)
+                ->where('has_more', true))
+        );
 });
 
 test('first page has 20 messages', function () {
@@ -126,11 +118,9 @@ test('first page has 20 messages', function () {
 
     $this->actingAs($user)->getJson("chats/{$chat->id}/messages")
         ->assertStatus(200)
-        ->assertJson(fn (AssertableJson $json) =>
-            $json->has('data', 20)
-                ->has('pagination', fn (AssertableJson $json) =>
-                    $json->where('current_page', 1)
-                        ->where('has_more', true))
+        ->assertJson(fn (AssertableJson $json) => $json->has('data', 20)
+            ->has('pagination', fn (AssertableJson $json) => $json->where('current_page', 1)
+                ->where('has_more', true))
         );
 });
 
@@ -196,10 +186,8 @@ test('wrong page parameter returns empty data', function () {
 
     $this->actingAs($user)->getJson("chats/{$chat->id}/messages?page=999")
         ->assertStatus(200)
-        ->assertJson(fn (AssertableJson $json) =>
-            $json->has('data', 0)
-                ->has('pagination', fn (AssertableJson $json) =>
-                    $json->where('current_page', 999)
-                        ->where('has_more', false))
+        ->assertJson(fn (AssertableJson $json) => $json->has('data', 0)
+            ->has('pagination', fn (AssertableJson $json) => $json->where('current_page', 999)
+                ->where('has_more', false))
         );
 });

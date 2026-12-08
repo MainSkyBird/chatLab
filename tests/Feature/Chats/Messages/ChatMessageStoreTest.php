@@ -30,17 +30,16 @@ test('participant can send message', function () {
         ->firstOrFail();
 
     $response->assertStatus(201)
-    ->assertExactJsonStructure([
-        'data' => [
-            'id', 'user_id', 'body', 'created_at',
-        ]
-    ])->assertJson(fn (AssertableJson $json) =>
-        $json->has('data')
-            ->where('data.body', 'Test message')
-            ->where('data.user_id', $user->id)
-            ->where('data.id', $message->id)
-            ->etc()
-    );
+        ->assertExactJsonStructure([
+            'data' => [
+                'id', 'user_id', 'body', 'created_at',
+            ],
+        ])->assertJson(fn (AssertableJson $json) => $json->has('data')
+        ->where('data.body', 'Test message')
+        ->where('data.user_id', $user->id)
+        ->where('data.id', $message->id)
+        ->etc()
+        );
 });
 
 test('not participant cannot send message', function () {
@@ -100,7 +99,7 @@ test('cannot send longer message', function () {
 
 test('cannot send message to the chat that does not exist', function () {
     $user = User::factory()->create();
-    $response = $this->actingAs($user)->postJson("/chats/999/messages", [
+    $response = $this->actingAs($user)->postJson('/chats/999/messages', [
         'body' => 'Test message',
     ]);
 
