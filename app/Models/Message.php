@@ -25,6 +25,7 @@ class Message extends Model
 
     /**
      * Get the chat that owns the message.
+     *
      * @return BelongsTo<Chat, $this>
      */
     public function chat(): BelongsTo
@@ -34,6 +35,7 @@ class Message extends Model
 
     /**
      * Get the user that owns the message.
+     *
      * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo

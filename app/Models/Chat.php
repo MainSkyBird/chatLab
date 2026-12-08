@@ -33,6 +33,7 @@ class Chat extends Model
 
     /**
      * The users that belong to the chat.
+     *
      * @return BelongsToMany<User, $this>
      */
     public function users(): BelongsToMany
@@ -42,6 +43,7 @@ class Chat extends Model
 
     /**
      * The messages that belong to the chat.
+     *
      * @return HasMany<Message, $this>
      */
     public function messages(): HasMany

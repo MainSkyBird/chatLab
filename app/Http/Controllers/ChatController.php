@@ -14,7 +14,7 @@ use Illuminate\Validation\Rule;
 
 class ChatController extends Controller
 {
-    public function index() : JsonResponse
+    public function index(): JsonResponse
     {
         $user = Auth::user();
 
@@ -26,7 +26,7 @@ class ChatController extends Controller
         ]);
     }
 
-    public function store(Request $request) : JsonResponse
+    public function store(Request $request): JsonResponse
     {
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
@@ -55,7 +55,7 @@ class ChatController extends Controller
             ->setStatusCode(201);
     }
 
-    public function storePrivate(Request $request) : JsonResponse
+    public function storePrivate(Request $request): JsonResponse
     {
         $validatedData = $request->validate([
             'user_id' => ['required', 'integer', 'exists:users,id', Rule::notIn([Auth::id()])],
@@ -104,7 +104,7 @@ class ChatController extends Controller
         ])->setStatusCode($statusCode);
     }
 
-    public function update(Request $request, Chat $chat) : JsonResponse
+    public function update(Request $request, Chat $chat): JsonResponse
     {
         Gate::authorize('update', $chat);
 
