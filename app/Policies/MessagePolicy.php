@@ -15,4 +15,9 @@ class MessagePolicy
     {
         return $message->user_id === $user->id && $message->chat->users()->wherePivot('user_id', $user->id)->exists();
     }
+
+    public function update(User $user, Message $message): bool
+    {
+        return $message->user_id === $user->id && $message->chat->users()->wherePivot('user_id', $user->id)->exists();
+    }
 }

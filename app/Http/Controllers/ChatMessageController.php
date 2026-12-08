@@ -66,4 +66,27 @@ class ChatMessageController extends Controller
 
         return response()->noContent();
     }
+
+    public function update(Request $request, Chat $chat, Message $message)
+    {
+        $chat->messages()->findOrFail($message->id);
+
+        $validatedData = $request->validate([
+            'body' => 'required|string|max:5000',
+        ]);
+
+        Gate::authorize('update', $message);
+
+        $message->body = $validatedData['body'];
+        $message->save();
+
+        return response()->json([
+            'data' => [
+                'id' => $message->id,
+                'user_id' => $message->user_id,
+                'body' => $message->body,
+                'created_at' => $message->created_at,
+            ],
+        ])->setStatusCode(200);
+    }
 }

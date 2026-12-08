@@ -19,6 +19,10 @@ Route::delete('chats/{chat}/messages/{message}', [ChatMessageController::class, 
     ->middleware(['auth'])
     ->name('chats.messages.destroy');
 
+Route::patch('chats/{chat}/messages/{message}', [ChatMessageController::class, 'update'])
+    ->middleware(['auth'])
+    ->name('chats.messages.update');
+
 Route::get('chats', [ChatController::class, 'index'])
     ->middleware(['auth'])
     ->name('chats.index');
