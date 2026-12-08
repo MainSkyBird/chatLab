@@ -4,13 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\Chat;
 use App\Models\Message;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
 class ChatMessageController extends Controller
 {
-    public function index(Request $request, Chat $chat)
+    public function index(Request $request, Chat $chat): JsonResponse
     {
         Gate::authorize('view', $chat);
 
@@ -30,7 +32,7 @@ class ChatMessageController extends Controller
         return response()->json($data);
     }
 
-    public function store(Request $request, Chat $chat)
+    public function store(Request $request, Chat $chat): JsonResponse
     {
         Gate::authorize('sendMessage', $chat);
 
@@ -56,7 +58,7 @@ class ChatMessageController extends Controller
         ])->setStatusCode(201);
     }
 
-    public function destroy(Chat $chat, Message $message)
+    public function destroy(Chat $chat, Message $message): Response
     {
         $chat->messages()->findOrFail($message->id);
 
@@ -67,7 +69,7 @@ class ChatMessageController extends Controller
         return response()->noContent();
     }
 
-    public function update(Request $request, Chat $chat, Message $message)
+    public function update(Request $request, Chat $chat, Message $message): JsonResponse
     {
         $chat->messages()->findOrFail($message->id);
 

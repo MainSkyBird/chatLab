@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\ChatType;
 use App\Models\Chat;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -13,7 +14,7 @@ use Illuminate\Validation\Rule;
 
 class ChatController extends Controller
 {
-    public function index()
+    public function index() : JsonResponse
     {
         $user = Auth::user();
 
@@ -25,7 +26,7 @@ class ChatController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request) : JsonResponse
     {
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
@@ -54,7 +55,7 @@ class ChatController extends Controller
             ->setStatusCode(201);
     }
 
-    public function storePrivate(Request $request)
+    public function storePrivate(Request $request) : JsonResponse
     {
         $validatedData = $request->validate([
             'user_id' => ['required', 'integer', 'exists:users,id', Rule::notIn([Auth::id()])],
@@ -103,7 +104,7 @@ class ChatController extends Controller
         ])->setStatusCode($statusCode);
     }
 
-    public function update(Request $request, Chat $chat)
+    public function update(Request $request, Chat $chat) : JsonResponse
     {
         Gate::authorize('update', $chat);
 

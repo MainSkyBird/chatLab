@@ -4,13 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\Chat;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 class ChatParticipantController extends Controller
 {
-    public function index(Chat $chat)
+    public function index(Chat $chat): JsonResponse
     {
         Gate::authorize('view', $chat);
 
@@ -24,7 +26,7 @@ class ChatParticipantController extends Controller
         ]);
     }
 
-    public function store(Request $request, Chat $chat)
+    public function store(Request $request, Chat $chat): JsonResponse
     {
         Gate::authorize('add-participant', $chat);
 
@@ -50,7 +52,7 @@ class ChatParticipantController extends Controller
         ])->setStatusCode(201);
     }
 
-    public function leave(Chat $chat)
+    public function leave(Chat $chat): Response
     {
         Gate::authorize('leave', $chat);
 

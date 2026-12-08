@@ -45,6 +45,7 @@ class User extends Authenticatable
 
     /**
      * The chats that belong to the user.
+     * @return BelongsToMany<Chat, $this>
      */
     public function chats(): BelongsToMany
     {
@@ -53,6 +54,7 @@ class User extends Authenticatable
 
     /**
      * The messages that belong to the user.
+     * @return HasMany<Message, $this>
      */
     public function messages(): HasMany
     {
