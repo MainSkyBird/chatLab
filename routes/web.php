@@ -3,6 +3,7 @@
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ChatMessageController;
 use App\Http\Controllers\ChatParticipantController;
+use App\Http\Controllers\UserSearchController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
@@ -50,3 +51,7 @@ Route::post('chats/{chat}/participants', [ChatParticipantController::class, 'sto
 Route::delete('chats/{chat}/participants/me', [ChatParticipantController::class, 'leave'])
     ->middleware(['auth'])
     ->name('chats.participants.leave');
+
+Route::get('users', [UserSearchController::class, 'index'])
+    ->middleware(['auth'])
+    ->name('users.search');
